@@ -70,5 +70,14 @@
     if (gardenScreen) gardenScreen.hidden = true;
     if (activityScreen) activityScreen.hidden = false;
   });
+
+  // Return to the garden when the Back button is clicked.
+ 
+const backButton = document.getElementById('back-btn');  //same as above, finds the button and stores in a variable
+
+backButton?.addEventListener('click', () => { //same as above
+  if (activityScreen) activityScreen.hidden = true;
+  if (gardenScreen) gardenScreen.hidden = false;
+});
 })();
 /* ===== end MEMBER 4 ===== */
