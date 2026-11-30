@@ -57,5 +57,17 @@
 
   // Expose reset so Member 1's restart can also clear garden
   window.resetGarden = resetGarden;
+
+  const butterflyButton = document.querySelector( //finds the Butterfly button in the html
+    'button[data-activity="butterflyGarden"]'
+  );
+  //finds the two screens in the html by ID and stores them in variables
+  const gardenScreen = document.getElementById('screen-garden');
+  const activityScreen = document.getElementById('activity-container');
+
+  butterflyButton?.addEventListener('click', () => { //runs the code when button is pressed
+    if (gardenScreen) gardenScreen.hidden = true;
+    if (activityScreen) activityScreen.hidden = false;
+  });
 })();
 /* ===== end MEMBER 4 ===== */
