@@ -65,6 +65,7 @@
   const gardenScreen = document.getElementById('screen-garden');
   const activityScreen = document.getElementById('activity-container');
 
+//the ? checks if the button exists 
   butterflyButton?.addEventListener('click', () => { //runs the code when button is pressed
     if (gardenScreen) gardenScreen.hidden = true;
     if (activityScreen) activityScreen.hidden = false;
