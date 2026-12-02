@@ -10,10 +10,13 @@
 </head>
 <body>
   <main id="app">
-    <h1>Magical Garden</h1>
-
     <!-- JavaScript hides this garden screen when an activity is opened. -->
     <div id="screen-garden" class="screen">
+      <header class="brand-lockup garden-brand">
+        <img src="assets/butterfly.svg" alt="" aria-hidden="true">
+        <h1>Magical Garden</h1>
+      </header>
+
       <!-- ===== MEMBER 4: Garden hub ===== -->
       <section id="garden-hub" class="garden-hub" aria-labelledby="hub-heading">
         <h2 id="hub-heading">Help the garden grow!</h2>
@@ -50,12 +53,120 @@
       <!-- ===== end MEMBER 4 ===== -->
     </div>
 
-    <!-- Hidden until the activity button is clicked; activity UI goes in activity-root. -->
+    <!-- Static activity design; matching behavior will be added later. -->
     <section id="activity-container" class="screen" hidden aria-labelledby="activity-title">
-      <button id="back-btn" class="station-btn" type="button">&larr; Back to garden</button>
-      <h2 id="activity-title">Butterfly Garden</h2>
-      <p id="activity-instructions"></p>
-      <div id="activity-root"></div>
+      <header class="activity-topbar">
+        <button id="back-btn" class="back-button" type="button">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Garden</span>
+        </button>
+
+        <div class="brand-lockup activity-brand">
+          <img src="assets/butterfly.svg" alt="" aria-hidden="true">
+          <span>Magical Garden</span>
+        </div>
+
+        <div class="garden-progress" aria-label="Garden tasks: 2 of 3 complete">
+          <div class="garden-progress__label">
+            <span>Garden tasks</span>
+            <strong>2 of 3 complete</strong>
+          </div>
+          <progress value="2" max="3" aria-label="2 of 3 garden tasks complete">2 of 3</progress>
+          <span class="garden-progress__hint">One more patch to bloom!</span>
+        </div>
+      </header>
+
+      <section class="activity-heading">
+        <div>
+          <span class="activity-kicker">Activity 3 of 3</span>
+          <h2 id="activity-title">Butterfly Garden</h2>
+          <p id="activity-instructions">
+            Help each butterfly find the flower with the same pattern.
+          </p>
+        </div>
+        <button id="how-to-play" class="how-to-play-button" type="button">
+          <span aria-hidden="true">?</span>
+          How to play
+        </button>
+      </section>
+
+      <section class="matching-board" aria-label="Butterfly and flower matching game">
+        <div class="choice-section">
+          <div class="choice-heading">
+            <h3><span class="step-number">1</span>Choose a butterfly</h3>
+            <p class="pair-progress">0 of 3 pairs matched</p>
+          </div>
+
+          <div class="choice-grid" role="group" aria-label="Choose a butterfly">
+            <button class="match-card" type="button" data-butterfly="spotted" aria-pressed="false">
+              <span class="card-art butterfly-art butterfly-art--spotted">
+                <img src="assets/butterfly.svg" alt="" aria-hidden="true">
+                <span class="pattern-mark pattern-mark--spots" aria-hidden="true"><i></i><i></i><i></i></span>
+              </span>
+              <span class="card-title">Spotted butterfly</span>
+            </button>
+
+            <button class="match-card" type="button" data-butterfly="striped" aria-pressed="false">
+              <span class="card-art butterfly-art butterfly-art--striped">
+                <img src="assets/butterfly.svg" alt="" aria-hidden="true">
+                <span class="pattern-mark pattern-mark--stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+              </span>
+              <span class="card-title">Striped butterfly</span>
+            </button>
+
+            <button class="match-card" type="button" data-butterfly="star" aria-pressed="false">
+              <span class="card-art butterfly-art butterfly-art--star">
+                <img src="assets/butterfly.svg" alt="" aria-hidden="true">
+                <span class="pattern-mark pattern-mark--stars" aria-hidden="true">✦ ✧ ✦</span>
+              </span>
+              <span class="card-title">Star butterfly</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="choice-section flower-choice-section">
+          <div class="choice-heading">
+            <h3><span class="step-number">2</span>Now choose its flower</h3>
+            <p class="choice-hint">Look for the same pattern.</p>
+          </div>
+
+          <div class="choice-grid" role="group" aria-label="Choose a flower">
+            <button class="match-card flower-card" type="button" data-flower="star" aria-pressed="false">
+              <span class="card-art flower-art flower-art--star">
+                <img src="assets/flower.svg" alt="" aria-hidden="true">
+                <span class="pattern-mark pattern-mark--stars" aria-hidden="true">✦ ✧ ✦</span>
+              </span>
+              <span class="card-title">Star flower</span>
+            </button>
+
+            <button class="match-card flower-card" type="button" data-flower="spotted" aria-pressed="false">
+              <span class="card-art flower-art flower-art--spotted">
+                <img src="assets/flower.svg" alt="" aria-hidden="true">
+                <span class="pattern-mark pattern-mark--spots" aria-hidden="true"><i></i><i></i><i></i></span>
+              </span>
+              <span class="card-title">Spotted flower</span>
+            </button>
+
+            <button class="match-card flower-card" type="button" data-flower="striped" aria-pressed="false">
+              <span class="card-art flower-art flower-art--striped">
+                <img src="assets/flower.svg" alt="" aria-hidden="true">
+                <span class="pattern-mark pattern-mark--stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+              </span>
+              <span class="card-title">Striped flower</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="activity-status" role="status" aria-live="polite">
+          <span class="status-icon" aria-hidden="true">→</span>
+          <span>Choose any butterfly to start your first match.</span>
+        </p>
+      </section>
+
+      <footer class="activity-footer">
+        <p><span aria-hidden="true">◇</span> Take your time. Every little match helps the garden bloom.</p>
+        <p>Click or tap to choose</p>
+      </footer>
     </section>
   </main>
 
