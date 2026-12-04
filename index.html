@@ -1,37 +1,60 @@
+<!-- i have updated the index code to make elements look more usable and attractive to the user -->
 <!-- ===== MEMBER 4: Garden hub ===== -->
 <section id="garden-hub" class="garden-hub" aria-labelledby="hub-heading">
-  <h2 id="hub-heading">Help the garden grow!</h2>
-  <p>Complete each activity to bring the colour back.</p>
-  <p id="progress-text" aria-live="polite">0 of 3 garden tasks complete</p>
+  <header class="garden-hub__header">
+    <h2 id="hub-heading">🌷 Help the garden grow!</h2>
+    <p class="garden-hub__intro">
+      Complete each activity to bring the colour back to the garden.
+    </p>
+    <p id="progress-text" class="garden-hub__progress" aria-live="polite">
+      0 of 3 garden tasks complete
+    </p>
+  </header>
 
   <div class="garden-sections">
-    <div class="garden-section" id="flower-patch" data-activity="flowerMatch">
-      <img src="assets/flower.svg" alt="" aria-hidden="true" width="80" height="80">
+    <article class="garden-section" id="flower-patch" data-activity="flowerMatch">
+      <img class="garden-section__img"
+           src="assets/flower.svg" alt="" aria-hidden="true" width="96" height="96">
+      <h3 class="garden-section__title">Flower Match</h3>
+      <p class="garden-section__desc">Match the flowers to bring colour to the patch.</p>
       <button class="station-btn" data-activity="flowerMatch">Play Flower Match</button>
       <span class="done-badge" hidden>✓ Done</span>
-    </div>
+    </article>
 
-    <div class="garden-section" id="bee-area" data-activity="helpBee">
-      <img src="assets/bee.svg" alt="" aria-hidden="true" width="80" height="60">
+    <article class="garden-section" id="bee-area" data-activity="helpBee">
+      <img class="garden-section__img"
+           src="assets/bee.svg" alt="" aria-hidden="true" width="96" height="72">
+      <h3 class="garden-section__title">Help the Bee</h3>
+      <p class="garden-section__desc">Guide the bee to the right plant.</p>
       <button class="station-btn" data-activity="helpBee">Play Help the Bee</button>
       <span class="done-badge" hidden>✓ Done</span>
-    </div>
+    </article>
 
-    <div class="garden-section" id="butterfly-area" data-activity="butterflyGarden">
-      <img src="assets/butterfly.svg" alt="" aria-hidden="true" width="80" height="60">
+    <article class="garden-section" id="butterfly-area" data-activity="butterflyGarden">
+      <img class="garden-section__img"
+           src="assets/butterfly.svg" alt="" aria-hidden="true" width="96" height="72">
+      <h3 class="garden-section__title">Butterfly Garden</h3>
+      <p class="garden-section__desc">Match each butterfly to its flower.</p>
       <button class="station-btn" data-activity="butterflyGarden">Play Butterfly Garden</button>
       <span class="done-badge" hidden>✓ Done</span>
-    </div>
+    </article>
   </div>
 </section>
-
+<!-- ===== end MEMBER 4 garden hub ===== -->
 
 
 <!-- ===== MEMBER 4: Completion panel ===== -->
 <section id="completion-panel" class="completion-panel" hidden aria-labelledby="done-heading">
-  <h2 id="done-heading">🌈 The garden is colourful again!</h2>
-  <p>Well done — you completed all three tasks!</p>
-  <button id="play-again" class="station-btn">Play Again</button>
+  <div class="completion-panel__card">
+    <h2 id="done-heading" class="completion-panel__title">
+      🌈 The garden is colourful again!
+    </h2>
+    <p class="completion-panel__text">
+      Well done — you completed all three tasks!
+    </p>
+    <button id="play-again" class="station-btn station-btn--celebrate">
+      Play Again
+    </button>
+  </div>
 </section>
 <!-- ===== end MEMBER 4 completion ===== -->
-<!-- ===== end MEMBER 4 garden hub ===== -->
