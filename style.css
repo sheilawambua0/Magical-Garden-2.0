@@ -1,3 +1,100 @@
+/* i have also changed the css styling coz of the new index.html */
+/* ===== MEMBER 4: Garden visual state ===== */
+
+/* --- Hub header --- */
+.garden-hub {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-lg, 24px);
+}
+
+.garden-hub__header {
+  text-align: center;
+  padding: 20px;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #ffe8c2 0%, #ffd6e8 50%, #d6f0ff 100%);
+  border-radius: 20px;
+}
+
+.garden-hub__header h2 {
+  margin: 0 0 8px;
+  color: #6a4ab0;
+  font-size: 28px;
+}
+
+.garden-hub__intro {
+  margin: 0 0 8px;
+  color: #4a3a6c;
+}
+
+.garden-hub__progress {
+  margin: 0;
+  font-weight: bold;
+  color: #4a8f3c;
+  font-size: 18px;
+}
+
+/* --- Station grid --- */
+.garden-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.garden-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 24px 16px;
+  border: 3px solid #e8d5b7;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #fffdf7 0%, #fff8ec 100%);
+  filter: saturate(0.3);
+  transition: filter 0.5s ease, transform 0.2s ease, border-color 0.3s ease;
+}
+
+.garden-section:hover {
+  transform: translateY(-3px);
+}
+
+.garden-section.is-complete {
+  filter: saturate(1);
+  border-color: #4a8f3c;
+  background: linear-gradient(180deg, #f0ffe8 0%, #d9f5cc 100%);
+}
+
+.garden-section__img {
+  width: 96px;
+  height: auto;
+}
+
+.garden-section__title {
+  margin: 0;
+  color: #3a2a5c;
+  font-size: 20px;
+}
+
+.garden-section__desc {
+  margin: 0;
+  font-size: 15px;
+  color: #6a5a7c;
+  min-height: 40px;
+}
+
+/* --- Shared station button --- */
+.station-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-family: inherit;
+  font-weight: bold;
+  background: linear-gradient(135deg, #4a8f3c 0%, #6bb85a 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
 /* ===== Design tokens: change colours/fonts here only ===== */
 :root {
   --bg: #f4f1ea;
@@ -61,6 +158,15 @@ h1, h2, h3 { margin-top: 0; }
   border: 3px solid var(--primary-dark);
   border-radius: var(--radius);
   cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.station-btn:hover {
+  background: linear-gradient(135deg, #35702a 0%, #4a8f3c 100%);
+}
+
+.station-btn:active {
+  transform: scale(0.97);
 }
 .btn:hover { background: var(--primary-dark); }
 
@@ -72,6 +178,9 @@ h1, h2, h3 { margin-top: 0; }
 
 .back-btn { margin-bottom: 12px; }
 
+.station-btn:focus-visible {
+  outline: 3px solid #1a5fb4;
+  outline-offset: 3px;
 /* ===== Garden hub ===== */
 #stations {
   display: flex;
@@ -82,6 +191,67 @@ h1, h2, h3 { margin-top: 0; }
 }
 .station { min-width: 180px; min-height: 64px; }
 
+/* --- Done badge --- */
+.done-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: #2e7d32;
+  color: #ffffff;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* --- Completion panel --- */
+.completion-panel {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(58, 42, 92, 0.55);
+  padding: 20px;
+  z-index: 100;
+}
+
+.completion-panel[hidden] {
+  display: none;
+}
+
+.completion-panel__card {
+  text-align: center;
+  padding: 40px 32px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #fff8e8 0%, #ffe8f5 50%, #e8f8ff 100%);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  max-width: 420px;
+  width: 100%;
+}
+
+.completion-panel__title {
+  margin: 0 0 12px;
+  color: #3a2a5c;
+  font-size: 28px;
+}
+
+.completion-panel__text {
+  margin: 0 0 24px;
+  color: #5a4a6c;
+  font-size: 18px;
+}
+
+.station-btn--celebrate {
+  font-size: 20px;
+  padding: 16px 32px;
+  background: linear-gradient(135deg, #f2a541 0%, #f7c873 100%);
+  color: #3a2a5c;
+}
+
+.station-btn--celebrate:hover {
+  background: linear-gradient(135deg, #e08a2a 0%, #f2a541 100%);
+}
+
+/* ===== end MEMBER 4 ===== */
 /* ===== Instruction and feedback ===== */
 .instruction { font-size: 1.2rem; }
 .feedback {
