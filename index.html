@@ -1,64 +1,4 @@
-<!DOCTYPE html> //Fixing mistake so we are okay
-<!-- i have updated the index code to make elements look more usable and attractive to the user -->
-<!-- ===== MEMBER 4: Garden hub ===== -->
-<section id="garden-hub" class="garden-hub" aria-labelledby="hub-heading">
-  <header class="garden-hub__header">
-    <h2 id="hub-heading">🌷 Help the garden grow!</h2>
-    <p class="garden-hub__intro">
-      Complete each activity to bring the colour back to the garden.
-    </p>
-    <p id="progress-text" class="garden-hub__progress" aria-live="polite">
-      0 of 3 garden tasks complete
-    </p>
-  </header>
-
-  <div class="garden-sections">
-    <article class="garden-section" id="flower-patch" data-activity="flowerMatch">
-      <img class="garden-section__img"
-           src="assets/flower.svg" alt="" aria-hidden="true" width="96" height="96">
-      <h3 class="garden-section__title">Flower Match</h3>
-      <p class="garden-section__desc">Match the flowers to bring colour to the patch.</p>
-      <button class="station-btn" data-activity="flowerMatch">Play Flower Match</button>
-      <span class="done-badge" hidden>✓ Done</span>
-    </article>
-
-    <article class="garden-section" id="bee-area" data-activity="helpBee">
-      <img class="garden-section__img"
-           src="assets/bee.svg" alt="" aria-hidden="true" width="96" height="72">
-      <h3 class="garden-section__title">Help the Bee</h3>
-      <p class="garden-section__desc">Guide the bee to the right plant.</p>
-      <button class="station-btn" data-activity="helpBee">Play Help the Bee</button>
-      <span class="done-badge" hidden>✓ Done</span>
-    </article>
-
-    <article class="garden-section" id="butterfly-area" data-activity="butterflyGarden">
-      <img class="garden-section__img"
-           src="assets/butterfly.svg" alt="" aria-hidden="true" width="96" height="72">
-      <h3 class="garden-section__title">Butterfly Garden</h3>
-      <p class="garden-section__desc">Match each butterfly to its flower.</p>
-      <button class="station-btn" data-activity="butterflyGarden">Play Butterfly Garden</button>
-      <span class="done-badge" hidden>✓ Done</span>
-    </article>
-  </div>
-</section>
-<!-- ===== end MEMBER 4 garden hub ===== -->
-
-
-<!-- ===== MEMBER 4: Completion panel ===== -->
-<section id="completion-panel" class="completion-panel" hidden aria-labelledby="done-heading">
-  <div class="completion-panel__card">
-    <h2 id="done-heading" class="completion-panel__title">
-      🌈 The garden is colourful again!
-    </h2>
-    <p class="completion-panel__text">
-      Well done — you completed all three tasks!
-    </p>
-    <button id="play-again" class="station-btn station-btn--celebrate">
-      Play Again
-    </button>
-  </div>
-</section>
-<!-- ===== end MEMBER 4 completion ===== -->
+<!DOCTYPE html>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -68,28 +8,48 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header id="app-header">
-    <span class="brand">🌼 Magical Garden</span>
-  </header>
-
   <main id="app">
+    <!-- Screen 2: Garden hub -->
+    <section id="screen-garden" class="screen">
+      <div id="garden-hub" class="garden-hub">
+        <header class="garden-hub__header">
+          <h2 id="hub-heading">🌷 Help the garden grow!</h2>
+          <p class="garden-hub__intro">
+            Complete each activity to bring the colour back to the garden.
+          </p>
+          <p id="progress-text" class="garden-hub__progress" aria-live="polite">
+            0 of 3 garden tasks complete
+          </p>
+        </header>
 
-    <!-- Screen 1: Intro -->
-    <section id="screen-intro" class="screen">
-      <h1>Welcome!</h1>
-      <p>The garden has lost its colour. Help bring it back!</p>
-      <button id="start-btn" class="btn">Start</button>
-    </section>
+        <div class="garden-sections">
+          <article class="garden-section" id="flower-patch">
+            <img class="garden-section__img"
+                 src="assets/flower.svg" alt="" aria-hidden="true" width="96" height="96">
+            <h3 class="garden-section__title">Flower Match</h3>
+            <p class="garden-section__desc">Match the flowers to bring colour to the patch.</p>
+            <button id="station-flowerMatch" class="station-btn">Play Flower Match</button>
+            <span class="done-badge" hidden>✓ Done</span>
+          </article>
 
-        <!-- Screen 2: Garden hub -->
-    <section id="screen-garden" class="screen" hidden>
-      <h2>The Garden</h2>
-      <p id="progress-text">0 of 3 garden tasks complete</p>
+          <article class="garden-section" id="bee-area">
+            <img class="garden-section__img"
+                 src="assets/bee.svg" alt="" aria-hidden="true" width="96" height="72">
+            <h3 class="garden-section__title">Help the Bee</h3>
+            <p class="garden-section__desc">Guide the bee to the right plant.</p>
+            <button id="station-helpBee" class="station-btn">Play Help the Bee</button>
+            <span class="done-badge" hidden>✓ Done</span>
+          </article>
 
-      <div id="stations">
-        <button id="station-flowerMatch" class="btn station">Flower Match</button>
-        <button id="station-helpBee" class="btn station">Help the Bee</button>
-        <button id="station-butterflyGarden" class="btn station">Butterfly Garden</button>
+          <article class="garden-section" id="butterfly-area">
+            <img class="garden-section__img"
+                 src="assets/butterfly.svg" alt="" aria-hidden="true" width="96" height="72">
+            <h3 class="garden-section__title">Butterfly Garden</h3>
+            <p class="garden-section__desc">Match each butterfly to its flower.</p>
+            <button id="station-butterflyGarden" class="station-btn">Play Butterfly Garden</button>
+            <span class="done-badge" hidden>✓ Done</span>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -113,11 +73,169 @@
 
     <!-- Screen 5: Butterfly Garden (Member 3) -->
     <section id="screen-butterflyGarden" class="screen" hidden>
-      <button class="btn back-btn">Back to garden</button>
-      <h2>Butterfly Garden</h2>
-      <p class="instruction"></p>
-      <div id="butterflyGarden-area"></div>
-      <p class="feedback" aria-live="polite"></p>
+      <section class="activity-screen">
+        <header class="activity-topbar">
+          <button class="back-button back-btn" type="button">
+            <span aria-hidden="true">&larr;</span>
+            <span>Back to Garden</span>
+          </button>
+
+          <div class="brand-lockup activity-brand">
+            <img src="assets/butterfly-spotted.svg" alt="" aria-hidden="true">
+            <span>Magical Garden</span>
+          </div>
+
+          <div class="garden-progress" aria-label="Garden tasks: 0 of 3 complete">
+            <div class="garden-progress__label">
+              <span>Garden tasks</span>
+              <strong>0 of 3 complete</strong>
+            </div>
+            <div class="garden-progress__track" role="progressbar"
+              aria-label="Garden tasks" aria-valuemin="0" aria-valuemax="3"
+              aria-valuenow="0" aria-valuetext="0 of 3 tasks complete">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="garden-progress__hint">3 more patches to bloom!</span>
+          </div>
+        </header>
+
+        <section class="activity-heading">
+          <div>
+            <span class="activity-kicker">Activity 3 of 3</span>
+            <h2 id="activity-title">Butterfly Garden</h2>
+            <p>Help each butterfly find the flower with the same pattern.</p>
+          </div>
+          <a class="how-to-play-button" href="#how-to-panel"
+            aria-haspopup="dialog" aria-controls="how-to-panel">
+            <span aria-hidden="true">?</span>
+            How to play
+          </a>
+        </section>
+
+        <section class="matching-board" aria-label="Butterfly and flower matching game">
+          <div class="choice-section">
+            <div class="choice-heading">
+              <h3><span class="step-number">1</span>Choose a butterfly</h3>
+              <p class="pair-progress">0 of 3 pairs matched</p>
+            </div>
+
+            <div class="choice-grid" role="group" aria-label="Choose a butterfly">
+              <button class="match-card" type="button" data-butterfly="spotted" aria-pressed="false">
+                <span class="card-art butterfly-art">
+                  <img src="assets/butterfly-spotted.svg" alt="" aria-hidden="true">
+                </span>
+                <span class="card-title">Spotted butterfly</span>
+              </button>
+              <button class="match-card" type="button" data-butterfly="striped" aria-pressed="false">
+                <span class="card-art butterfly-art">
+                  <img src="assets/butterfly-striped.svg" alt="" aria-hidden="true">
+                </span>
+                <span class="card-title">Striped butterfly</span>
+              </button>
+              <button class="match-card" type="button" data-butterfly="star" aria-pressed="false">
+                <span class="card-art butterfly-art">
+                  <img src="assets/butterfly-star.svg" alt="" aria-hidden="true">
+                </span>
+                <span class="card-title">Star butterfly</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="choice-section flower-choice-section">
+            <div class="choice-heading">
+              <h3><span class="step-number">2</span>Now choose its flower</h3>
+              <p class="choice-hint">Look for the same pattern.</p>
+            </div>
+
+            <div class="choice-grid" role="group" aria-label="Choose a flower">
+              <button class="match-card flower-card" type="button" data-flower="star" aria-pressed="false">
+                <span class="card-art flower-art">
+                  <img src="assets/flower-star.svg" alt="" aria-hidden="true">
+                </span>
+                <span class="card-title">Star flower</span>
+              </button>
+              <button class="match-card flower-card" type="button" data-flower="spotted" aria-pressed="false">
+                <span class="card-art flower-art">
+                  <img src="assets/flower-spotted.svg" alt="" aria-hidden="true">
+                </span>
+                <span class="card-title">Spotted flower</span>
+              </button>
+              <button class="match-card flower-card" type="button" data-flower="striped" aria-pressed="false">
+                <span class="card-art flower-art">
+                  <img src="assets/flower-striped.svg" alt="" aria-hidden="true">
+                </span>
+                <span class="card-title">Striped flower</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="activity-status" role="status" aria-live="polite">
+            <span class="status-icon" aria-hidden="true">→</span>
+            <span>Choose any butterfly to start your first match.</span>
+          </p>
+        </section>
+
+        <footer class="activity-footer">
+          <p><span aria-hidden="true">◇</span> Take your time. Every little match helps the garden bloom.</p>
+          <p>Click or tap to choose</p>
+        </footer>
+
+        <section class="activity-complete" aria-labelledby="activity-complete-title">
+          <span class="activity-kicker">Activity complete</span>
+          <h2 id="activity-complete-title">All 3 pairs matched!</h2>
+          <p class="activity-complete__intro">Every butterfly found a flower with the same pattern.</p>
+          <div class="completed-pairs" aria-label="All butterfly and flower pairs matched">
+            <article class="completed-pair">
+              <img src="assets/butterfly-spotted.svg" alt="" aria-hidden="true">
+              <span class="completed-pair__names"><strong>Spotted butterfly</strong><span>Spotted flower</span></span>
+              <img src="assets/flower-spotted.svg" alt="" aria-hidden="true">
+              <span class="matched-check" aria-label="Matched">✓</span>
+            </article>
+            <article class="completed-pair">
+              <img src="assets/butterfly-striped.svg" alt="" aria-hidden="true">
+              <span class="completed-pair__names"><strong>Striped butterfly</strong><span>Striped flower</span></span>
+              <img src="assets/flower-striped.svg" alt="" aria-hidden="true">
+              <span class="matched-check" aria-label="Matched">✓</span>
+            </article>
+            <article class="completed-pair">
+              <img src="assets/butterfly-star.svg" alt="" aria-hidden="true">
+              <span class="completed-pair__names"><strong>Star butterfly</strong><span>Star flower</span></span>
+              <img src="assets/flower-star.svg" alt="" aria-hidden="true">
+              <span class="matched-check" aria-label="Matched">✓</span>
+            </article>
+          </div>
+          <p class="activity-complete__message">✦ Great work — your garden is ready to bloom! ✦</p>
+          <button class="station-btn activity-complete__return" type="button">Back to Garden</button>
+        </section>
+
+        <div id="how-to-panel" class="how-to-overlay">
+          <section class="how-to-dialog" role="dialog" aria-modal="true"
+            aria-labelledby="how-to-title" aria-describedby="how-to-description">
+            <a class="how-to-close" href="#screen-butterflyGarden" aria-label="Close How to play">×</a>
+            <span class="activity-kicker">A little guide</span>
+            <h2 id="how-to-title">How to play</h2>
+            <p id="how-to-description">Help each butterfly find the flower with its matching pattern.</p>
+            <ol class="how-to-steps">
+              <li class="how-to-step">
+                <span class="step-number">1</span>
+                <img src="assets/butterfly-striped.svg" alt="" aria-hidden="true">
+                <span><strong>Choose a butterfly</strong><small>Look closely at its pattern.</small></span>
+              </li>
+              <li class="how-to-step">
+                <span class="step-number">2</span>
+                <img src="assets/flower-striped.svg" alt="" aria-hidden="true">
+                <span><strong>Find its flower</strong><small>Choose the one with the same pattern.</small></span>
+              </li>
+              <li class="how-to-step">
+                <span class="step-number">3</span>
+                <span class="how-to-step__check" aria-hidden="true">✓</span>
+                <span><strong>Make all three matches</strong><small>Matched pairs stay marked. If it’s not a match, just try again.</small></span>
+              </li>
+            </ol>
+            <a class="station-btn how-to-done" href="#screen-butterflyGarden">Got it, let’s play</a>
+          </section>
+        </div>
+      </section>
     </section>
 
     <!-- Screen 6: Completion -->
